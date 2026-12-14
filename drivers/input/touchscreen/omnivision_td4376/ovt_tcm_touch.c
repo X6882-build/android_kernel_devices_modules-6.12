@@ -41,7 +41,8 @@
 
 #define TYPE_B_PROTOCOL
 
-#define USE_DEFAULT_TOUCH_REPORT_CONFIG
+/* Disabled so touch_set_report_config() sets 16-bit X/Y for X6882 8x resolution (8640x19680) */
+/* #define USE_DEFAULT_TOUCH_REPORT_CONFIG */
 
 #define TOUCH_REPORT_CONFIG_SIZE 128
 
