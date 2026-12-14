@@ -61,7 +61,7 @@ void qos_bound_enable(int enable)
 		pr_info("get qos sspm address fail\n");
 		return;
 	}
-	bound = (struct qos_bound *)sspm_sbuf_get(ack);
+	bound = (struct qos_bound *)(uintptr_t)sspm_sbuf_get(ack);
 	if (bound == NULL) {
 		pr_info("mtk_qos: sspm_sbuf_get fail\n");
 		return;

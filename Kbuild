@@ -29,7 +29,7 @@ ccflags-y += -idirafter $(KS)/drivers/pinctrl \
              -DCONFIG_DEVICE_MODULES_MTK_SMI=1 \
              -DCONFIG_DEVICE_MODULES_MTK_IOMMU=1 \
              -DCONFIG_MTK_DVFSRC=1 \
-             -Wno-unused-function -Wno-unused-variable -Wno-implicit-fallthrough
+             -Wno-unused-function -Wno-unused-variable -Wno-implicit-fallthrough -Wno-undef
 
 subdir-ccflags-y := $(ccflags-y)
 NOSTDINC_FLAGS += -I$(DM)/include -I$(KS)/drivers/pinctrl
@@ -532,6 +532,9 @@ tcpc_class-y := \
 
 obj-m += tcpc_rt1711h.o
 tcpc_rt1711h-y := drivers/misc/mediatek/typec/tcpc/tcpc_rt1711h.o
+
+obj-m += tcpc_upm7610.o
+tcpc_upm7610-y := drivers/misc/mediatek/typec/tcpc/tcpc_upm7610.o
 
 obj-m += rt_pd_manager.o
 rt_pd_manager-y := drivers/misc/mediatek/typec/tcpc/rt_pd_manager.o
@@ -1221,6 +1224,10 @@ obj-m += sc8950.o
 sc8950-y := drivers/power/supply/sc8950.o
 CFLAGS_drivers/power/supply/sc8950.o := -I$(DM)/drivers/power/supply
 
+obj-m += sgm41516d.o
+sgm41516d-y := drivers/power/supply/sgm41516d.o
+CFLAGS_drivers/power/supply/sgm41516d.o := -I$(DM)/drivers/power/supply
+
 PANEL_X6837_CFLAGS := -I$(DM)/drivers/gpu/drm/panel \
                       -I$(DM)/drivers/gpu/drm/mediatek/mediatek_v2 \
                       -I$(KS)/drivers/gpu/drm/mediatek
@@ -1244,6 +1251,15 @@ CFLAGS_drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-lce.o := $(PANEL_X6837_CF
 obj-m += ft8725_fhdp_dsi_vdo_txd_inx_120hz_x6837.o
 ft8725_fhdp_dsi_vdo_txd_inx_120hz_x6837-y := drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd.o
 CFLAGS_drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd.o := $(PANEL_X6837_CFLAGS)
+
+# X6882 Panels (FT8725 TXD+BOE & TD4376 LCE+INX)
+obj-m += ft8725_fhdp_dsi_vdo_txd_boe_120hz_x6882.o
+ft8725_fhdp_dsi_vdo_txd_boe_120hz_x6882-y := drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd-boe-x6882.o
+CFLAGS_drivers/gpu/drm/panel/panel-ft8725-fhdp-dsi-vdo-txd-boe-x6882.o := $(PANEL_X6837_CFLAGS)
+
+obj-m += td4376_fhdp_dsi_vdo_lce_inx_120hz_x6882.o
+td4376_fhdp_dsi_vdo_lce_inx_120hz_x6882-y := drivers/gpu/drm/panel/panel-td4376-fhdp-dsi-vdo-lce-inx-x6882.o
+CFLAGS_drivers/gpu/drm/panel/panel-td4376-fhdp-dsi-vdo-lce-inx-x6882.o := $(PANEL_X6837_CFLAGS)
 
 obj-m += drivers/input/touchscreen/tran_touch/
 obj-m += drivers/input/touchscreen/ilitek_common/

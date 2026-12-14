@@ -3127,6 +3127,7 @@ static const struct of_device_id sgm41516d_of_match[] = {
 	{.compatible = "mediatek,sgm41516d"},
 	{},
 };
+MODULE_DEVICE_TABLE(of, sgm41516d_of_match);
 #else
 static struct i2c_board_info i2c_sgm41516d __initdata = {
 	I2C_BOARD_INFO("sgm41516d", (sgm41516d_SLAVE_ADDR_WRITE >> 1))
