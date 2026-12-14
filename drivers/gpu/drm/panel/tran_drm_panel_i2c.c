@@ -78,6 +78,7 @@ static const struct of_device_id tran_panel_i2c_of_match[] = {
 	{ .compatible = "mediatek,i2c_lcd_bias" },
 	{ }
 };
+MODULE_DEVICE_TABLE(of, tran_panel_i2c_of_match);
 
 static const struct i2c_device_id mtk_panel_i2c_id[] = {
 	{ I2C_ID_NAME, 0 },

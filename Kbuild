@@ -1264,6 +1264,7 @@ CFLAGS_drivers/gpu/drm/panel/panel-td4376-fhdp-dsi-vdo-lce-inx-x6882.o := $(PANE
 obj-m += drivers/input/touchscreen/tran_touch/
 obj-m += drivers/input/touchscreen/ilitek_common/
 obj-m += drivers/input/touchscreen/focaltech_noflash_common/
+obj-m += drivers/input/touchscreen/omnivision_td4376/
 
 # 20. MTK LPM / SPM Deep Sleep (MT6789)
 LPM_DIR := drivers/misc/mediatek/lpm
