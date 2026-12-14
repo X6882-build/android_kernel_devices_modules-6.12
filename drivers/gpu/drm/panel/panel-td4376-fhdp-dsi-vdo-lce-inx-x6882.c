@@ -192,7 +192,7 @@ static int lcm_unprepare(struct drm_panel *panel)
 	pr_info("ctp tran_new_gesture_fun_enable = %d\n",
 		tran_new_gesture_fun_enable);
 
-	if (!tran_new_gesture_fun_enable) {
+	if (0 && !tran_new_gesture_fun_enable) {
 		ctx->reset_gpio = devm_gpiod_get(ctx->dev, "reset", GPIOD_OUT_HIGH);
 		if (!IS_ERR(ctx->reset_gpio)) {
 			gpiod_set_value(ctx->reset_gpio, 0);
@@ -268,9 +268,16 @@ static int lcm_prepare(struct drm_panel *panel)
 		devm_gpiod_put(ctx->dev, ctx->bias_neg);
 		mdelay(10);
 		tran_is_lcm_poweroff = false;
+		lcm_panel_init(ctx);
+	} else {
+		static struct LCM_setting_table wake_seq[] = {
+			{ 0x11, 0, { } },
+			{ REGFLAG_DELAY, 80, { } },
+			{ 0x29, 0, { } },
+			{ REGFLAG_DELAY, 20, { } },
+		};
+		push_table(ctx, wake_seq, ARRAY_SIZE(wake_seq));
 	}
-
-	lcm_panel_init(ctx);
 	ret = ctx->error;
 	if (ret < 0)
 		lcm_unprepare(panel);
@@ -553,8 +560,9 @@ static int lcm_probe(struct mipi_dsi_device *dsi)
 	ctx->dev = dev;
 	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
-	/* Match stock X6882 TD4376 mode_flags (0x3): no LPM/NO_EOT so long init packets use HSTX */
-	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST;
+	/* Match X6837 working 6.12 MT6789 panels (SYNC_PULSE + LPM + NO_EOT) */
+	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
+			  MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
 
 	ctx->bias_pos = devm_gpiod_get_index(ctx->dev, "bias", 0, GPIOD_OUT_HIGH);
 	if (IS_ERR(ctx->bias_pos))
